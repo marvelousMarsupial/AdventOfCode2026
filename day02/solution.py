@@ -27,32 +27,13 @@ print(counter)
 # Part Two
 
 newProgram = ""
-r = inputString.count('r')
-o = inputString.count('o')
-y = inputString.count('y')
-g = inputString.count('g')
-b = inputString.count('b')
-v = inputString.count('v')
+patern = 'rvbgyo'
 
-patern = 'roygbv'
-
-for i in range(r):
-    newProgram += 'r'
-    
-for i in range(v):
-    newProgram += 'v'
-
-for i in range(b):
-    newProgram += 'b'
-
-for i in range(g):
-    newProgram += 'g'
-
-for i in range(y):
-    newProgram += 'y'
-
-for i in range(o):
-    newProgram += 'o'
+for i in patern:
+    c = inputString.count(i)
+    while c > 0:
+        newProgram += i
+        c -= 1
 
 inputString = newProgram
 counter = 0
