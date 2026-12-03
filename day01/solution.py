@@ -10,6 +10,8 @@ while True:
         break
     data.append(int(line))
 
+f.close()
+
 d = dict()
 
 for i in data:
