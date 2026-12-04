@@ -29,3 +29,24 @@ for i, row in enumerate(forest):
         
 print('Part One')
 print(count)
+
+# Part Two
+
+s = set()
+counter = 0
+
+for i in range(len(forest)):
+    for j in range(len(forest[0])):
+        if forest[i][j] == tree:
+            s.add((i, j))
+
+for i in s:
+    for j in s:
+        if i != j:
+            r = j[0] - i[0] 
+            c = j[1] - i[1]
+
+            if (i[0] + c, i[1] - r) in s and (j[0] + c, j[1] - r) in s:
+                counter += 1
+print('Part Two')
+print(counter // 4)
